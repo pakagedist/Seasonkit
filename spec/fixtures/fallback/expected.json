@@ -1,0 +1,8 @@
+{
+  "spec": "1",
+  "active": "halloween",
+  "chain": ["halloween", "default"],
+  "assets": {"images/logo": "default/images/logo.svg"},
+  "styles": ["default/tokens.css", "halloween/tokens.css"],
+  "meta": {}
+}

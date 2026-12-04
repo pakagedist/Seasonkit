@@ -1,0 +1,15 @@
+{
+  "name": "@seasonkit/webpack",
+  "version": "1.0.0",
+  "seasonkitSpec": "1",
+  "description": "Webpack plugin for Seasonkit assets and styles",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "types": "./index.d.ts",
+  "exports": {".": {"types": "./index.d.ts", "require": "./index.cjs"}},
+  "files": ["index.cjs", "index.d.ts"],
+  "dependencies": {"@seasonkit/core": "1.0.0"},
+  "peerDependencies": {"webpack": ">=5"},
+  "engines": {"node": ">=18"}
+}

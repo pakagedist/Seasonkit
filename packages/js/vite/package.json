@@ -1,0 +1,13 @@
+{
+  "name": "@seasonkit/vite",
+  "version": "1.0.0",
+  "seasonkitSpec": "1",
+  "description": "Vite plugin for Seasonkit assets and styles",
+  "license": "MIT",
+  "type": "module",
+  "exports": {".": {"types": "./index.d.ts", "import": "./index.mjs"}},
+  "files": ["index.mjs", "index.d.ts"],
+  "dependencies": {"@seasonkit/core": "1.0.0"},
+  "peerDependencies": {"vite": ">=5"},
+  "engines": {"node": ">=18"}
+}

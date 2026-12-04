@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seasonkit.dev/schema/season-v1.schema.json",
+  "title": "Seasonkit season manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "id"],
+  "properties": {
+    "spec": {"const": "1"},
+    "id": {"type": "string", "pattern": "^(default|[a-z0-9][a-z0-9-]{0,63})$"},
+    "name": {
+      "oneOf": [
+        {"type": "string"},
+        {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}}
+      ]
+    },
+    "description": {"type": "string"},
+    "version": {"type": "string"},
+    "extends": {"type": "string", "pattern": "^(default|[a-z0-9][a-z0-9-]{0,63})$"},
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {"type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},
+        "end": {"type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},
+        "priority": {"type": "integer"}
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": {"type": ["string", "number", "integer", "boolean", "null"]}
+    },
+    "assets": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*$"},
+      "additionalProperties": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*$"}
+    },
+    "requiredAssets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*$"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"id": {"const": "default"}}, "required": ["id"]},
+      "then": {"not": {"required": ["extends"]}}
+    },
+    {
+      "if": {"properties": {"id": {"not": {"const": "default"}}}, "required": ["id"]},
+      "then": {"not": {"required": ["requiredAssets"]}}
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+<?php
+
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/src/SeasonException.php';
+require dirname(__DIR__) . '/src/Season.php';
+require dirname(__DIR__) . '/src/SeasonManager.php';
+
+use Seasonkit\SeasonException;
+use Seasonkit\SeasonManager;
+
+function fail(string $message, int $code = 2): never
+{
+    fwrite(STDERR, $message . PHP_EOL);
+    exit($code);
+}
+
+$arguments = $argv;
+array_shift($arguments);
+$command = array_shift($arguments) ?? 'help';
+$directory = getenv('SEASONS_DIR') ?: 'seasons';
+$yes = in_array('--yes', $arguments, true);
+foreach ($arguments as $index => $argument) {
+    if ($argument === '--dir' && isset($arguments[$index + 1])) {
+        $directory = $arguments[$index + 1];
+    }
+}
+$value = $arguments[0] ?? null;
+
+try {
+    if ($command === 'list') {
+        $manager = SeasonManager::fromDirectory($directory, ['APP_SEASON' => 'default']);
+        foreach ($manager->seasons() as $season) {
+            $name = is_string($season['name']) ? $season['name'] : $season['id'];
+            fwrite(STDOUT, $season['id'] . "\t" . $name . PHP_EOL);
+        }
+    } elseif ($command === 'resolve' || $command === 'doctor') {
+        $manager = SeasonManager::fromDirectory($directory, $_ENV + $_SERVER);
+        fwrite(STDOUT, json_encode($manager->resolve(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . PHP_EOL);
+    } elseif ($command === 'validate') {
+        $manager = SeasonManager::fromDirectory($directory, ['APP_SEASON' => 'default']);
+        $result = $manager->validate(in_array('--warnings-as-errors', $arguments, true));
+        foreach ($result['warnings'] as $problem) {
+            fwrite(STDERR, 'WARN ' . $problem['code'] . ': ' . $problem['message'] . PHP_EOL);
+        }
+        foreach ($result['errors'] as $problem) {
+            fwrite(STDERR, 'ERROR ' . $problem['code'] . ': ' . $problem['message'] . PHP_EOL);
+        }
+        if ($result['errors'] !== []) {
+            exit(1);
+        }
+        fwrite(STDOUT, "Season tree is valid.\n");
+    } elseif ($command === 'use') {
+        if (!is_string($value) || preg_match('/^(?:default|[a-z0-9][a-z0-9-]{0,63})$/', $value) !== 1) {
+            fail('Provide a valid season id.');
+        }
+        if (!$yes) {
+            fail('This edits .env; repeat with --yes to confirm.');
+        }
+        $manager = SeasonManager::fromDirectory($directory, ['APP_SEASON' => 'default']);
+        if (!in_array($value, array_column($manager->seasons(), 'id'), true)) {
+            fail("Season {$value} does not exist.");
+        }
+        $file = getcwd() . DIRECTORY_SEPARATOR . '.env';
+        $contents = is_file($file) ? (string) file_get_contents($file) : '';
+        if ($contents === '') {
+            $contents = 'APP_SEASON=' . $value . "\n";
+        } elseif (preg_match('/^\s*APP_SEASON\s*=.*$/m', $contents)) {
+            $contents = preg_replace('/^\s*APP_SEASON\s*=.*$/m', 'APP_SEASON=' . $value, $contents, 1) ?? $contents;
+        } else {
+            $contents = rtrim($contents, "\r\n") . "\nAPP_SEASON={$value}\n";
+        }
+        file_put_contents($file, $contents);
+    } elseif ($command === 'scaffold') {
+        if (!is_string($value) || preg_match('/^[a-z0-9][a-z0-9-]{0,63}$/', $value) !== 1 || $value === 'default') {
+            fail('Provide a valid non-default season id.');
+        }
+        $base = rtrim($directory, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'default';
+        $destination = rtrim($directory, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $value;
+        if (file_exists($destination) || !is_file($base . DIRECTORY_SEPARATOR . 'season.json')) {
+            fail('The target already exists or the default season is missing.');
+        }
+        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
+        foreach ($iterator as $entry) {
+            $relative = substr($entry->getPathname(), strlen($base) + 1);
+            if ($relative === 'season.json') {
+                continue;
+            }
+            $target = $destination . DIRECTORY_SEPARATOR . $relative;
+            if ($entry->isDir()) {
+                mkdir($target, 0777, true);
+            } elseif ($entry->isFile()) {
+                if (!is_dir(dirname($target))) {
+                    mkdir(dirname($target), 0777, true);
+                }
+                copy($entry->getPathname(), $target);
+            }
+        }
+        if (!is_dir($destination)) {
+            mkdir($destination, 0777, true);
+        }
+        file_put_contents($destination . DIRECTORY_SEPARATOR . 'season.json', json_encode(['spec' => '1', 'id' => $value, 'extends' => 'default'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
+    } elseif ($command === 'cache' || $command === 'clear') {
+        fwrite(STDOUT, "Seasonkit core caches manifests per manager instance; no persistent cache to {$command}.\n");
+    } else {
+        fwrite(STDOUT, "seasonkit <list|use|scaffold|validate|doctor|resolve|cache|clear> [arguments]\n");
+    }
+} catch (SeasonException $exception) {
+    fail($exception->errorCode . ': ' . $exception->getMessage(), 1);
+}

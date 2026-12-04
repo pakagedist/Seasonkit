@@ -1,0 +1,10 @@
+{
+  "name": "seasonkit/core",
+  "description": "Dependency-free PHP season resolver",
+  "type": "library",
+  "license": "MIT",
+  "require": {"php": ">=8.2"},
+  "autoload": {"psr-4": {"Seasonkit\\": "src/"}},
+  "bin": ["bin/seasonkit"],
+  "extra": {"seasonkit-spec": "1"}
+}

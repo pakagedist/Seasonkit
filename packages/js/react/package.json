@@ -1,0 +1,12 @@
+{
+  "name": "@seasonkit/react",
+  "version": "1.0.0",
+  "seasonkitSpec": "1",
+  "description": "React bindings for Seasonkit metadata and assets",
+  "license": "MIT",
+  "type": "module",
+  "exports": {".": {"types": "./index.d.ts", "import": "./index.mjs"}},
+  "files": ["index.mjs", "index.d.ts"],
+  "peerDependencies": {"react": ">=18"},
+  "engines": {"node": ">=18"}
+}

@@ -1,0 +1,1 @@
+<img src="{{ season_asset($name) }}" alt="{{ $alt }}" @if($srcSet) srcset="{{ $srcSet }}" @endif @if($loading) loading="{{ $loading }}" @endif {{ $attributes }}>

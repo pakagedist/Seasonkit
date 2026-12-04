@@ -1,0 +1,8 @@
+{
+  "spec": "1",
+  "active": "default",
+  "chain": ["default"],
+  "assets": {"images/logo": "default/images/logo.svg"},
+  "styles": [],
+  "meta": {}
+}

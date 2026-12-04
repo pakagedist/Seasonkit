@@ -1,0 +1,15 @@
+# Seasonkit
+
+> Resolución de recursos estacionales para bundlers JavaScript y aplicaciones PHP.
+
+- Resumen español: ../README.es.md
+- Contrato: ../spec/SPEC.es.md
+- Fixtures y runner: ../spec/CONFORMANCE.md, ../spec/reference.mjs
+- Inicio rápido: quick-start.es.md
+- Matriz de frameworks: frameworks.es.md
+- Packs: packs.es.md
+- Medidas de tamaño: HONEST-NUMBERS.es.md
+- Guía para agentes: agent-guide.es.md
+- Arquitectura y planes de implementación: plans/README.es.md
+
+Límites: JS resuelve al compilar; no existe cambio de temporada en caliente. Los hooks de Vite/webpack no equivalen a builds completos. React y Laravel Testbench no están verificados. Symfony y WordPress no están implementados. Los paquetes no se han publicado.

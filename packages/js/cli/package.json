@@ -1,0 +1,12 @@
+{
+  "name": "@seasonkit/cli",
+  "version": "1.0.0",
+  "seasonkitSpec": "1",
+  "description": "Command-line tools for Seasonkit projects",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {"seasonkit": "./bin/seasonkit.cjs"},
+  "files": ["bin/"],
+  "dependencies": {"@seasonkit/core": "1.0.0"},
+  "engines": {"node": ">=18"}
+}

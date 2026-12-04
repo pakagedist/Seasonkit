@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible Seasonkit problem
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package and version
+      description: Include Node/PHP and framework versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include manifest, environment values (without secrets), and exact command.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

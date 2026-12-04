@@ -1,0 +1,18 @@
+{
+  "name": "seasonkit-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["packages/js/*"],
+  "scripts": {
+    "test:spec": "node spec/reference.mjs --check",
+    "test:js": "node --test packages/js/core/test/*.test.cjs packages/js/cli/test/*.test.cjs packages/js/vite/test/*.test.cjs packages/js/webpack/test/*.test.cjs",
+    "test:php": "php packages/php/core/tests/conformance.php",
+    "example:node": "node examples/node/resolve.mjs",
+    "validate:packs": "node scripts/validate-packs.mjs",
+    "check:docs": "node scripts/check-doc-links.mjs",
+    "check:spec-versions": "node scripts/check-spec-versions.mjs",
+    "measure": "node scripts/measure.mjs",
+    "test": "npm run test:spec && npm run test:js && npm run test:php"
+  },
+  "engines": {"node": ">=18"}
+}

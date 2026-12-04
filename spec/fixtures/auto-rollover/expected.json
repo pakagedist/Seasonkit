@@ -1,0 +1,8 @@
+{
+  "spec": "1",
+  "active": "christmas",
+  "chain": ["christmas", "default"],
+  "assets": {"images/logo": "default/images/logo.svg"},
+  "styles": ["default/tokens.css", "christmas/tokens.css"],
+  "meta": {}
+}

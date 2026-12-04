@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts --omit=peer
+      - run: npm run test:spec
+      - run: npm run test:js
+      - run: node scripts/validate-packs.mjs
+      - run: npm run example:node
+      - run: npm run check:docs
+      - run: npm run check:spec-versions
+      - run: npm pack --dry-run --workspace @seasonkit/core
+      - run: npm pack --dry-run --workspace @seasonkit/cli
+      - run: npm pack --dry-run --workspace @seasonkit/vite
+      - run: npm pack --dry-run --workspace @seasonkit/webpack
+      - run: npm pack --dry-run --workspace @seasonkit/react
+
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+      - run: php packages/php/core/tests/conformance.php
+      - run: composer validate --strict --no-check-publish --working-dir=packages/php/core
+      - run: composer validate --strict --no-check-publish --working-dir=packages/php/laravel
+
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+      - run: npm ci --ignore-scripts --omit=peer
+      - run: npm test

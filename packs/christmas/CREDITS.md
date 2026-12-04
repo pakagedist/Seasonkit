@@ -1,0 +1,1 @@
+All vectors were created for Seasonkit by project contributors. No third-party artwork, fonts, brands, or external assets are used.

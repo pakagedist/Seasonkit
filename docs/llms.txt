@@ -1,0 +1,17 @@
+# Seasonkit
+
+> Seasonal asset resolution for JavaScript bundlers and PHP applications.
+
+- English overview: ../README.md
+- Spanish overview: ../README.es.md
+- Specification: ../spec/SPEC.md
+- Shared fixtures and runner: ../spec/CONFORMANCE.md, ../spec/reference.mjs
+- Quick start: quick-start.md
+- Framework verification matrix: frameworks.md
+- Pack authoring: packs.md
+- Deployment: deployment.md
+- Measured package sizes: HONEST-NUMBERS.md
+- Agent instructions: agent-guide.md
+- Architecture and implementation plans: plans/README.es.md
+
+Important limits: JS selection is build-time; runtime season switching is not implemented. Vite/webpack hook tests are not full builds. React rendering and Laravel Testbench are not verified. Symfony and WordPress adapters are not implemented. Packages are unpublished.
