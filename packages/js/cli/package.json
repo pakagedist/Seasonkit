@@ -5,8 +5,27 @@
   "description": "Command-line tools for Seasonkit projects",
   "license": "MIT",
   "type": "commonjs",
-  "bin": {"seasonkit": "./bin/seasonkit.cjs"},
-  "files": ["bin/"],
-  "dependencies": {"@seasonkit/core": "1.0.0"},
-  "engines": {"node": ">=18"}
+  "bin": {
+    "seasonkit": "./bin/seasonkit.cjs"
+  },
+  "files": [
+    "bin/"
+  ],
+  "dependencies": {
+    "@seasonkit/core": "1.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "seasons",
+    "seasonal",
+    "assets",
+    "theming",
+    "cli",
+    "scaffold"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

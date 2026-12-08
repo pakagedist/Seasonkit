@@ -1,12 +1,12 @@
 # Framework notes and verification status
 
-The supported integration seams are bundler plugins and the framework-independent PHP core. These examples show intended setup; only the plugin resolver hooks and core API have local tests.
+The supported integration seams are bundler plugins and the framework-independent PHP core. These examples show intended setup; local tests cover the plugin resolver hooks, the core API, and the `examples/react-demo` Vite build and React render (wired into CI).
 
 | Framework | Entry point | Status / boundary |
 | --- | --- | --- |
-| Vite | `@seasonkit/vite` in `vite.config.js` | Hook-tested; app build and dev server not verified |
+| Vite | `@seasonkit/vite` in `vite.config.js` | Hook-tested; two-season production build verified in `examples/react-demo` (CI); dev server not verified |
 | webpack | `new SeasonkitWebpackPlugin()` in `webpack.config.js` | Alias-hook-tested; webpack build not verified |
-| React | `SeasonProvider`, `useSeason`, `SeasonImage`, `SeasonPicture`, `IfSeason` | Not rendered in a React test environment |
+| React | `SeasonProvider`, `useSeason`, `SeasonImage`, `SeasonPicture`, `IfSeason` | Render-tested in `examples/react-demo` (SSR markup assertions, CI) |
 | Next.js | Add the webpack plugin from `next.config.js` | webpack mode only; Turbopack unsupported/unverified |
 | Astro | Add the Vite plugin under Astro's Vite configuration | Documented only; build not verified |
 | Node SSR | Use `@seasonkit/core` and map resolved files to an app-owned static URL | API tested; server integration not verified |

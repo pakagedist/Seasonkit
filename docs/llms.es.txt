@@ -12,4 +12,4 @@
 - Guía para agentes: agent-guide.es.md
 - Arquitectura y planes de implementación: plans/README.es.md
 
-Límites: JS resuelve al compilar; no existe cambio de temporada en caliente. Los hooks de Vite/webpack no equivalen a builds completos. React y Laravel Testbench no están verificados. Symfony y WordPress no están implementados. Los paquetes no se han publicado.
+Límites: JS resuelve al compilar; no existe cambio de temporada en caliente. Los builds de producción de Vite y el render de React se ejercitan en `examples/react-demo` (CI); los builds de webpack y Laravel Testbench no están verificados. Symfony y WordPress no están implementados. Los paquetes no se han publicado.

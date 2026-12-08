@@ -1,12 +1,12 @@
 # Frameworks y estado de verificación
 
-Las integraciones principales usan plugins de bundler o el núcleo PHP independiente. Los ejemplos muestran la configuración prevista; las pruebas locales solo cubren los hooks de resolución y el núcleo.
+Las integraciones principales usan plugins de bundler o el núcleo PHP independiente. Los ejemplos muestran la configuración prevista; las pruebas locales cubren los hooks de resolución, el núcleo y el build de Vite y el render de React en `examples/react-demo` (integrado en CI).
 
 | Framework | Integración | Estado / límite |
 | --- | --- | --- |
-| Vite | `@seasonkit/vite` en `vite.config.js` | Hooks probados; app y servidor no verificados |
-| webpack | `new SeasonkitWebpackPlugin()` en `webpack.config.js` | Alias probado; build no verificado |
-| React | `SeasonProvider`, `useSeason`, `SeasonImage`, `SeasonPicture`, `IfSeason` | Sin render en entorno React |
+| Vite | `@seasonkit/vite` en `vite.config.js` | Hooks probados; build de producción en dos temporadas verificado en `examples/react-demo` (CI); servidor dev no verificado |
+| webpack | `new SeasonkitWebpackPlugin()` en `webpack.config.js` | Alias probado; build de webpack no verificado |
+| React | `SeasonProvider`, `useSeason`, `SeasonImage`, `SeasonPicture`, `IfSeason` | Render probado en `examples/react-demo` (aserciones de markup SSR, CI) |
 | Next.js | Plugin webpack desde `next.config.js` | Solo webpack; Turbopack no soportado/verificado |
 | Astro | Plugin Vite en configuración Astro | Solo documentado; build no verificado |
 | Node SSR | `@seasonkit/core` y URL estática gestionada por la app | API probada; servidor no verificado |

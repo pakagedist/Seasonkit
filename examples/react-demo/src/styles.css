@@ -1,0 +1,376 @@
+:root {
+  color: var(--season-color-text, #172033);
+  background: #f5f4ef;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.page-shell {
+  inline-size: min(100%, 78rem);
+  margin-inline: auto;
+  padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 4rem;
+}
+
+.topbar,
+.build-chip,
+.section-heading,
+.card-label,
+.build-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.topbar {
+  min-block-size: 3rem;
+}
+
+.wordmark {
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+.wordmark span {
+  color: var(--season-color-primary, #2457a7);
+}
+
+.build-chip,
+.card-label {
+  font-size: 0.78rem;
+}
+
+.build-chip {
+  margin: 0;
+  color: #5a625e;
+}
+
+.build-chip code,
+.card-label code {
+  color: var(--season-color-primary, #2457a7);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(4rem, 10vw, 8rem) clamp(4rem, 8vw, 6rem);
+}
+
+.hero-copy {
+  max-inline-size: 42rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--season-color-primary, #2457a7);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-block-start: 0;
+}
+
+h1 {
+  margin-block-end: 1.2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+}
+
+h1 em {
+  color: var(--season-color-primary, #2457a7);
+  font-weight: 400;
+}
+
+.lede,
+.section-heading > p,
+.example-card > p,
+.build-note > div > p:last-child {
+  color: #5a625e;
+  line-height: 1.65;
+}
+
+.lede {
+  max-inline-size: 36rem;
+  margin-block-end: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.active-season {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #d5dad3;
+  border-radius: 999px;
+  background: var(--season-color-surface, #fff);
+  font-size: 0.85rem;
+}
+
+.status-dot {
+  inline-size: 0.55rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--season-color-primary, #2457a7);
+}
+
+.hero-art,
+.asset-stage {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  border: 1px solid #e1e2dc;
+  border-radius: 0.9rem;
+  background: var(--season-color-surface, #fff);
+}
+
+.hero-art {
+  aspect-ratio: 1.25;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.hero-art img {
+  inline-size: min(100%, 20rem);
+}
+
+.bindings {
+  border-block-start: 1px solid #d9dad3;
+  padding-block-start: 2.2rem;
+}
+
+.section-heading {
+  align-items: end;
+  margin-block-end: 1.4rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.section-heading > p {
+  max-inline-size: 20rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.85rem;
+}
+
+.example-card {
+  min-inline-size: 0;
+  padding: 1.15rem;
+  border: 1px solid #e1e2dc;
+  border-radius: 0.8rem;
+  background: var(--season-color-surface, #fff);
+}
+
+.card-label {
+  justify-content: flex-start;
+  margin-block-end: 1.25rem;
+  color: #79807b;
+}
+
+.card-label span {
+  font-variant-numeric: tabular-nums;
+}
+
+.example-card h3 {
+  margin-block-end: 1rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.metadata-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.metadata-list div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.65fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  border-block-end: 1px solid #ecece7;
+  padding-block-end: 0.55rem;
+}
+
+.metadata-list div:last-child {
+  border: 0;
+  padding-block-end: 0;
+}
+
+.metadata-list dt {
+  color: #79807b;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.metadata-list dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+}
+
+.asset-stage {
+  aspect-ratio: 2.2;
+  margin-block-end: 1rem;
+  padding: 1rem;
+}
+
+.asset-stage img {
+  inline-size: min(100%, 12rem);
+  max-block-size: 6rem;
+  object-fit: contain;
+}
+
+.picture-stage img {
+  inline-size: min(100%, 10rem);
+}
+
+.example-card > p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.example-card > p code {
+  color: var(--season-color-primary, #2457a7);
+  font-size: 0.76rem;
+}
+
+.branch-preview {
+  display: grid;
+  align-content: center;
+  min-block-size: 9.6rem;
+  border-inline-start: 2px solid var(--season-color-primary, #2457a7);
+  padding-inline-start: 1rem;
+}
+
+.branch-preview p {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.branch-preview strong {
+  color: var(--season-color-primary, #2457a7);
+}
+
+.branch-preview span {
+  color: #5a625e;
+  font-size: 0.82rem;
+}
+
+.build-note {
+  align-items: center;
+  margin-block-start: 1rem;
+  border-radius: 0.8rem;
+  background: #e9e9e2;
+  padding: 1.15rem 1.3rem;
+}
+
+.build-note .eyebrow {
+  margin-block-end: 0.35rem;
+}
+
+.build-note > div > p:last-child {
+  max-inline-size: 48rem;
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.build-note > code {
+  flex: 0 0 auto;
+  border-radius: 0.35rem;
+  background: var(--season-color-surface, #fff);
+  padding: 0.65rem 0.75rem;
+  color: var(--season-color-primary, #2457a7);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 42rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 4rem 3.5rem;
+  }
+
+  .hero-art {
+    aspect-ratio: 1.8;
+  }
+
+  .section-heading,
+  .build-note {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-heading > p {
+    max-inline-size: 30rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .build-chip {
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .metadata-list div {
+    grid-template-columns: minmax(4.5rem, 0.7fr) minmax(0, 1fr);
+  }
+}

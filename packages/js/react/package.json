@@ -5,8 +5,31 @@
   "description": "React bindings for Seasonkit metadata and assets",
   "license": "MIT",
   "type": "module",
-  "exports": {".": {"types": "./index.d.ts", "import": "./index.mjs"}},
-  "files": ["index.mjs", "index.d.ts"],
-  "peerDependencies": {"react": ">=18"},
-  "engines": {"node": ">=18"}
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "seasons",
+    "seasonal",
+    "react",
+    "react-components",
+    "theming",
+    "assets"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

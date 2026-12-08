@@ -4,9 +4,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const core = require('@seasonkit/core');
+const {version} = require('../package.json');
 
 function usage() {
   process.stdout.write('seasonkit <list|use|scaffold|validate|doctor|types|resolve> [arguments]\n');
+  process.stdout.write('seasonkit --version\n');
 }
 
 function fail(message, code = 2) {
@@ -49,6 +51,10 @@ function main() {
   const {positional, options} = parseArgs(process.argv.slice(2));
   const [command, argument] = positional;
   const directory = seasonDirectory(options);
+  if (command === '--version' || command === '-v' || command === 'version') {
+    process.stdout.write(`${version}\n`);
+    return;
+  }
   if (!command || command === '--help' || command === 'help') return usage();
 
   if (command === 'list') {

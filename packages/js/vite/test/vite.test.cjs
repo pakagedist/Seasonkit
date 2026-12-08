@@ -14,7 +14,9 @@ test('Vite plugin resolves selected files and virtual season data', async () => 
   const moduleSource = plugin.load(virtual);
   assert.match(moduleSource, /"id":"christmas"/);
   assert.match(moduleSource, /logo-alt\.webp/);
-  const styles = plugin.load(plugin.resolveId('season:tokens.css'));
+  const stylesId = plugin.resolveId('season:tokens.css');
+  assert.ok(!stylesId.endsWith('.css'));
+  const styles = plugin.load(stylesId);
   assert.ok(styles.indexOf('default/tokens.css') < styles.indexOf('christmas/tokens.css'));
 });
 

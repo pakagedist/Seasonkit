@@ -7,9 +7,22 @@
   "type": "commonjs",
   "main": "./index.cjs",
   "types": "./index.d.ts",
-  "exports": {".": {"types": "./index.d.ts", "require": "./index.cjs"}},
-  "files": ["index.cjs", "index.d.ts"],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    }
+  },
+  "files": ["index.cjs", "index.d.cts", "index.d.ts"],
   "dependencies": {"@seasonkit/core": "1.0.0"},
   "peerDependencies": {"webpack": ">=5"},
-  "engines": {"node": ">=18"}
+  "engines": {"node": ">=18"},
+  "keywords": ["seasons", "seasonal", "webpack", "webpack-plugin", "asset-resolver", "theming"],
+  "publishConfig": {"access": "public"}
 }

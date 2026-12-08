@@ -1,0 +1,1 @@
+Los manifiestos, tokens e imágenes de `seasons/default` y `seasons/christmas` se copian de `packs/default/season` y `packs/christmas/season` para que esta app sea autocontenida. Los vectores fueron creados para Seasonkit por colaboradores del proyecto; no incluyen recursos externos.

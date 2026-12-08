@@ -58,7 +58,7 @@ export default function seasonkit(options = {}) {
       if (source === 'virtual:season') return META_ID;
       if (!source.startsWith('season:')) return null;
       const key = source.slice('season:'.length);
-      if (key === 'tokens.css' || key === 'theme.css') return `${STYLE_PREFIX}${key}`;
+      if (key === 'tokens.css' || key === 'theme.css') return `${STYLE_PREFIX}${key.slice(0, -4)}`;
       const current = context();
       return path.resolve(current.root, ...resolveAsset(key, current).split('/'));
     },
@@ -84,7 +84,7 @@ export default function seasonkit(options = {}) {
         return `${imports.join('\n')}\nconst season=Object.freeze({...${JSON.stringify(season)},assets:${assetSource}});\nexport {season};\nexport const {id,name,chain,meta,assets}=season;\nexport default season;\n`;
       }
       if (id.startsWith(STYLE_PREFIX)) {
-        const filename = id.slice(STYLE_PREFIX.length);
+        const filename = `${id.slice(STYLE_PREFIX.length)}.css`;
         const current = context();
         const styles = resolveSeasons(seasonsDirectory, {env, season: options.season}).styles
           .filter(relative => relative.endsWith(`/${filename}`));

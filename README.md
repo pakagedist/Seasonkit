@@ -67,8 +67,9 @@ seasons/
 | Component | Status |
 | --- | --- |
 | JS core and CLI | Tested on Node 24; dependency-free |
-| Vite and webpack plugins | Resolver-hook tests pass; real bundler builds not verified |
-| React bindings | Syntax-checked; React render tests not run |
+| Vite plugin | Hook tests pass; real two-season production build verified in `examples/react-demo` (CI) |
+| webpack plugin | Alias-hook tests pass; real webpack build not verified |
+| React bindings | Rendered and asserted in `examples/react-demo` (CI); SSR/Next integration not verified |
 | PHP core | Conformance-tested on PHP 8.5; PHP 8.2–8.4 matrix is CI-only |
 | Laravel 12–13 | Provider, commands, and helpers are implemented; Testbench integration not verified |
 | Next.js, Astro, Node SSR, Tailwind, Storybook | Guidance only; not verified |
